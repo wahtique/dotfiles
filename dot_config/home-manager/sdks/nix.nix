@@ -1,6 +1,7 @@
 { pkgs, ... }: {
   home.packages = with pkgs; [
     nil # nix lsp
+    nixd # nix lsp with nixpkgs completion
     nixfmt # opinionated formatter
     cachix # derivation caching
     nh # nix helper

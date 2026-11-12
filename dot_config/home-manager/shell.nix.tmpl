@@ -5,7 +5,6 @@
     cod # turn any --help into completion
     tree # pretty print directories
     fastfetch # flexx your OS : alternative to freshly deceased neofetch
-    silver-searcher # ag
     nerd-fonts.jetbrains-mono
     meld # gui differ
     banner # print big banners
@@ -20,8 +19,8 @@
     melody # regex but readable
     sops # secret ops using AGE
     just # make for humans
+    just-lsp
     aoc-cli # advent of code cli
-    openapi-generator-cli # generate SDKs from open-api specs
     yq
     libressl
     lazysql
@@ -29,6 +28,7 @@
     whosthere # who is on my network
     gum # glamorous shell scripts
     poppler-utils # pdf tools like pdftotext
+    comma # run any pkg without installing it
   ];
 
   systemd.user = {
@@ -140,7 +140,8 @@
       enable = true;
       enableZshIntegration = true;
       # make fzf search hidden files too
-      defaultCommand = "ag --hidden --ignore .git -g '' ";
+      defaultCommand = "fd --hidden";
+      historyWidget.command = "";
     };
     jq = {
       enable = true;
@@ -192,7 +193,7 @@
       enableZshIntegration = true;
       plugins = {
         full-border = pkgs.yaziPlugins.full-border; # fancy full border
-        githead = builtins.fetchTarball "https://github.com/llanosrocas/githead.yazi/archive/main.tar.gz";
+        githead = pkgs.yaziPlugins.githead; # show git branch and status
         lazygit = pkgs.yaziPlugins.lazygit; # launch lazygit
         smart-enter = pkgs.yaziPlugins.smart-enter;
       };
