@@ -1,6 +1,6 @@
-{ pkgs, lib, config, ... }:
+{ pkgs, lib, ... }:
 let
-  stylix = builtins.fetchTarball "https://github.com/nix-community/stylix/archive/master.tar.gz";
+  stylix = fetchTarball "https://github.com/nix-community/stylix/archive/master.tar.gz";
 in
 {
   home.activation = {
@@ -27,6 +27,7 @@ in
       # todo : configure this with nixvim
       vim.enable = false;
       neovim.enable = false;
+      wayprompt.enable = false;
     };
   };
 }
