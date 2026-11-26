@@ -27,7 +27,6 @@ in
       # todo : configure this with nixvim
       vim.enable = false;
       neovim.enable = false;
-      wayprompt.enable = false;
     };
   };
 }
